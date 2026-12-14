@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Check whether an issue is already open in privateerproj/pvtr before opening a new one."
+    />
+    <title>Issue Check · privateerproj/pvtr</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='8' height='8' rx='2' fill='none' stroke='%2371717a'/%3E%3Crect x='6.5' y='6.5' width='8' height='8' rx='2' fill='none' stroke='%2371717a'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="shell topbar">
+        <div class="brand">
+          <svg
+            class="mark"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect
+              x="1.75"
+              y="1.75"
+              width="12.5"
+              height="12.5"
+              rx="2.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <rect
+              x="9.75"
+              y="9.75"
+              width="12.5"
+              height="12.5"
+              rx="2.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+          </svg>
+          <div>
+            <h1>Issue Check</h1>
+            <p>Is it already open?</p>
+          </div>
+        </div>
+
+        <label class="scope">
+          <span>Search in</span>
+          <select id="scope">
+            <option value="repo:privateerproj/pvtr">privateerproj/pvtr</option>
+            <option value="repo:privateerproj/privateer-sdk">privateerproj/privateer-sdk</option>
+            <option value="org:privateerproj">All privateerproj repos</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="composer" aria-label="Issue details">
+        <div class="field">
+          <div class="field-head">
+            <label for="issueInput">Issue</label>
+            <span class="hint">title or #number</span>
+          </div>
+          <textarea
+            id="issueInput"
+            rows="4"
+            spellcheck="true"
+            placeholder="Install script breaks when the path contains spaces"
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="descInput">Issue description</label>
+            <span class="hint">optional context</span>
+          </div>
+          <textarea
+            id="descInput"
+            rows="4"
+            placeholder="Paste the error, steps to reproduce, or expected behaviour.&#10;&#10;The more detail, the better the match."
+          ></textarea>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <button id="checkBtn" class="btn" type="button">
+          Check <kbd>⌘↵</kbd>
+        </button>
+        <button id="clearBtn" class="btn btn--ghost" type="button">Clear</button>
+        <p id="status" class="status" role="status" aria-live="polite">Type an issue to check it against GitHub.</p>
+      </div>
+
+      <section id="results" class="results" aria-live="polite" aria-label="Results"></section>
+
+      <details class="settings">
+        <summary>GitHub token (optional)</summary>
+        <p>
+          GitHub limits anonymous searches to 10 per minute. A fine-grained token with
+          public read access raises the limit. The token is stored only in this browser.
+        </p>
+        <div class="token-row">
+          <input
+            id="tokenInput"
+            type="password"
+            placeholder="github_pat_…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="GitHub token"
+          />
+          <button id="tokenSave" class="btn btn--ghost" type="button">Save</button>
+          <button id="tokenClear" class="btn btn--ghost" type="button">Forget</button>
+        </div>
+      </details>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <span>
+          Made by
+          <a href="https://github.com/arnavsharma990" target="_blank" rel="noreferrer">
+            @arnavsharma990
+          </a>
+          for
+          <a href="https://github.com/privateerproj/pvtr" target="_blank" rel="noreferrer">
+            privateerproj/pvtr
+          </a>
+        </span>
+        <span>Searches run from your browser against the public GitHub API.</span>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

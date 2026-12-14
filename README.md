@@ -3,7 +3,8 @@
 A tiny static site that checks whether the issue you are about to open already
 exists in `privateerproj/pvtr`, `privateerproj/privateer-sdk`,
 `mindersec/minder`, `seebom-labs/BOMHort`, `gemaraproj/gemara`,
-`ossf/wg-bear`, or across the whole `privateerproj` org.
+`ossf/wg-bear`, `ossf/oss-crs`, `gittuf/gittuf`, `darnitdevorg/darnit`,
+`zarf-dev/zarf`, or across the whole `privateerproj` or `openssf` org.
 
 Made by [@arnavsharma990](https://github.com/arnavsharma990).
 
